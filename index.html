@@ -1,0 +1,1396 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1455c0">
+<title>TAMALIX</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root{
+--cielo:#83d5ff;
+--rey:#1455c0;
+--fondo:#edf7ff;
+--blanco:#fff;
+--texto:#17365d;
+--rojo:#dc4545;
+--verde:#159b68;
+--borde:#d7eafa;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--fondo);
+color:var(--texto);
+font-family:'Poppins',sans-serif;
+}
+
+button,input,select,textarea{font:inherit}
+button{
+cursor:pointer;
+border:0;
+border-radius:10px;
+padding:11px 15px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+input,select,textarea{
+width:100%;
+padding:11px;
+border:1px solid var(--borde);
+border-radius:9px;
+background:white;
+outline:none;
+color:var(--texto);
+}
+input:focus,select:focus{border-color:var(--rey)}
+
+h1,h2,h3,p{margin-top:0}
+
+.logo{
+font-family:'Dancing Script',cursive;
+font-size:40px;
+font-weight:bold;
+color:var(--rey);
+}
+
+.subtitulo{color:#66819d;font-size:13px}
+.primary{background:var(--rey);color:white}
+.secondary{background:var(--cielo);color:#103d78}
+.danger{background:#ffe5e5;color:#b52d2d}
+.success{background:#d9f8e9;color:#08784c}
+.gray{background:#eaf0f6;color:#45617d}
+.hidden{display:none!important}
+
+#login{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:linear-gradient(140deg,#83d5ff,#edf7ff,#c4eaff);
+}
+
+.login-card{
+background:white;
+width:100%;
+max-width:390px;
+padding:30px;
+border-radius:22px;
+text-align:center;
+box-shadow:0 10px 35px #1455c025;
+}
+
+.login-card .logo{font-size:55px}
+.field{text-align:left;margin:15px 0}
+.field label{
+display:block;
+font-size:13px;
+font-weight:600;
+margin-bottom:6px;
+}
+
+#app{min-height:100vh}
+
+header{
+background:var(--rey);
+color:white;
+padding:14px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+position:sticky;
+top:0;
+z-index:5;
+}
+
+header .logo{color:white;font-size:31px}
+.header-info{font-size:11px;color:#d6ecff}
+
+nav{
+display:flex;
+gap:7px;
+overflow-x:auto;
+padding:10px;
+background:white;
+border-bottom:1px solid var(--borde);
+}
+
+nav button{
+white-space:nowrap;
+background:#edf7ff;
+color:var(--rey);
+font-size:12px;
+}
+
+nav button.active{background:var(--rey);color:white}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:17px;
+}
+
+.page{display:none}
+.page.active{display:block}
+.page-title{font-size:22px;color:var(--rey);margin-bottom:5px}
+
+.card{
+background:white;
+padding:17px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 3px 12px #1455c00b;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:12px;
+}
+
+.stat{
+background:white;
+padding:16px;
+border-radius:14px;
+border-left:5px solid var(--cielo);
+}
+
+.stat strong{
+display:block;
+font-size:23px;
+color:var(--rey);
+}
+
+.stat span{font-size:12px;color:#6c8299}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:12px;
+}
+
+.form-grid .field{margin:0}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:12px;
+}
+
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:12px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--borde);text-align:left}
+th{background:#edf7ff;color:var(--rey)}
+
+.badge{
+padding:4px 8px;
+border-radius:20px;
+background:#e6f3ff;
+color:var(--rey);
+font-size:11px;
+}
+.badge.ok{background:#d9f8e9;color:#08784c}
+.badge.pending{background:#fff1cc;color:#966100}
+
+.producto{
+border:1px solid var(--borde);
+border-radius:12px;
+padding:12px;
+margin-bottom:9px;
+}
+.producto strong{color:var(--rey)}
+
+.total{font-size:23px;color:var(--rey);font-weight:bold}
+.empty{text-align:center;color:#8296aa;padding:20px}
+footer{text-align:center;color:#8095a9;padding:20px;font-size:11px}
+
+.modal{
+position:fixed;
+inset:0;
+background:#102e50a8;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+z-index:20;
+}
+
+.modal-content{
+background:white;
+width:100%;
+max-width:420px;
+max-height:90vh;
+overflow:auto;
+padding:22px;
+border-radius:17px;
+}
+
+.small{font-size:12px;color:#71869a}
+
+@media(min-width:700px){
+main{padding:25px}
+nav{justify-content:center}
+}
+@media(max-width:400px){
+header .logo{font-size:25px}
+header{padding:12px}
+main{padding:12px}
+}
+</style>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1769aa">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("TAMALIX: modo sin conexión preparado"))
+      .catch(error => console.error("Error al activar modo sin conexión:", error));
+  });
+}
+</script>
+</head>
+
+<body>
+
+<!-- INICIO DE SESION -->
+
+<section id="login">
+<div class="login-card">
+<div class="logo">Tamalix</div>
+<p class="subtitulo">Sistema de administración y ventas</p>
+
+<form onsubmit="login(event)">
+<div class="field">
+<label>Usuario</label>
+<input id="usuario" autocomplete="username"
+placeholder="Ingresa tu usuario" required>
+</div>
+
+<div class="field">
+<label>Contraseña</label>
+<input id="password" type="password"
+autocomplete="current-password"
+placeholder="Ingresa tu contraseña" required>
+</div>
+
+<p id="loginError" class="small" style="color:red"></p>
+
+<button class="primary" style="width:100%">
+Iniciar sesión
+</button>
+</form>
+
+<button class="gray" style="width:100%;margin-top:10px"
+onclick="recuperar()">
+¿Olvidaste tu contraseña?
+</button>
+
+<p class="small" style="margin-top:20px">TAMALIX © 2026</p>
+</div>
+</section>
+
+<!-- SISTEMA -->
+
+<div id="app" class="hidden">
+
+<header>
+<div>
+<div class="logo">Tamalix</div>
+<div class="header-info">Sistema de ventas y administración</div>
+</div>
+<button class="secondary" onclick="salir()">Salir</button>
+</header>
+
+<nav id="menu">
+<button class="active" onclick="ir('inicio',this)">Inicio</button>
+<button onclick="ir('productos',this)">Productos</button>
+<button onclick="ir('ventas',this)">Ventas</button>
+<button onclick="ir('pedidos',this)">Pedidos</button>
+<button onclick="ir('inventario',this)">Inventario</button>
+<button onclick="ir('historial',this)">Historial</button>
+<button onclick="ir('reportes',this)">Reportes</button>
+<button onclick="ir('respaldo',this)">Respaldo</button>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+
+<section id="inicio" class="page active">
+<h2 class="page-title">Panel principal</h2>
+<p class="subtitulo">Bienvenido a TAMALIX.</p>
+
+<div class="grid">
+<div class="stat">
+<span>Ventas de hoy</span>
+<strong id="statVentas">$0.00</strong>
+</div>
+<div class="stat">
+<span>Productos registrados</span>
+<strong id="statProductos">0</strong>
+</div>
+<div class="stat">
+<span>Pedidos pendientes</span>
+<strong id="statPedidos">0</strong>
+</div>
+<div class="stat">
+<span>Unidades en inventario</span>
+<strong id="statStock">0</strong>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>Accesos rápidos</h3>
+<div class="actions">
+<button class="primary" onclick="irPorId('ventas')">Nueva venta</button>
+<button class="secondary" onclick="irPorId('productos')">Agregar producto</button>
+<button class="secondary" onclick="irPorId('pedidos')">Ver pedidos</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Últimas ventas</h3>
+<div id="ultimasVentas"></div>
+</div>
+</section>
+
+<!-- PRODUCTOS -->
+
+<section id="productos" class="page">
+<h2 class="page-title">Productos</h2>
+<p class="subtitulo">Administra el catálogo de TAMALIX.</p>
+
+<div class="card">
+<h3 id="tituloFormulario">Registrar producto</h3>
+<input type="hidden" id="productoId">
+
+<div class="form-grid">
+<div class="field">
+<label>Nombre</label>
+<input id="nombreProducto" placeholder="Ej. Tamal de verde">
+</div>
+
+<div class="field">
+<label>Categoría</label>
+<select id="categoriaProducto">
+<option>Tamal</option>
+<option>Torta</option>
+<option>Bebida</option>
+<option>Otro</option>
+</select>
+</div>
+
+<div class="field">
+<label>Precio menudeo ($)</label>
+<input id="precioProducto" type="number" min="0.01" step="0.01">
+</div>
+
+<div class="field">
+<label>Precio mayoreo ($)</label>
+<input id="mayoreoProducto" type="number" min="0.01" step="0.01">
+</div>
+
+<div class="field">
+<label>Existencias iniciales</label>
+<input id="stockProducto" type="number" min="0" step="1">
+</div>
+
+<div class="field">
+<label>Descripción / sabor</label>
+<input id="saborProducto" placeholder="Ej. Verde con pollo">
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" onclick="guardarProducto()">Guardar producto</button>
+<button class="gray" onclick="limpiarProducto()">Limpiar</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Catálogo registrado</h3>
+<input id="buscarProducto" placeholder="Buscar producto..."
+oninput="renderProductos()">
+<div id="listaProductos" style="margin-top:12px"></div>
+</div>
+</section>
+
+<!-- VENTAS -->
+
+<section id="ventas" class="page">
+<h2 class="page-title">Punto de venta</h2>
+<p class="subtitulo">Registra ventas de uno o varios productos.</p>
+
+<div class="card">
+<h3>Datos de la venta</h3>
+<div class="form-grid">
+<div class="field">
+<label>Cliente (opcional)</label>
+<input id="clienteVenta" placeholder="Nombre del cliente">
+</div>
+<div class="field">
+<label>Tipo de venta</label>
+<select id="tipoVenta">
+<option value="menudeo">Menudeo</option>
+<option value="mayoreo">Mayoreo</option>
+</select>
+</div>
+<div class="field">
+<label>Forma de pago</label>
+<select id="pagoVenta">
+<option>Efectivo</option>
+<option>Transferencia</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Agregar al carrito</h3>
+<div class="field">
+<label>Producto</label>
+<select id="productoVenta"></select>
+</div>
+<div class="field">
+<label>Cantidad</label>
+<input type="number" id="cantidadVenta" min="1" step="1" value="1">
+</div>
+<button class="primary" onclick="agregarCarrito()">Agregar producto</button>
+</div>
+
+<div class="card">
+<h3>Carrito de compra</h3>
+<div id="carrito"></div>
+
+<div class="form-grid" style="margin-top:15px">
+<div class="field">
+<label>Descuento ($)</label>
+<input id="descuentoVenta" type="number" min="0" step="0.01"
+value="0" oninput="renderCarrito()">
+</div>
+<div>
+<label class="small">Total a pagar</label>
+<div class="total" id="totalVenta">$0.00</div>
+</div>
+</div>
+
+<div class="actions">
+<button class="success" onclick="finalizarVenta()">Cobrar venta</button>
+<button class="danger" onclick="vaciarCarrito()">Cancelar venta</button>
+</div>
+</div>
+</section>
+
+<!-- PEDIDOS -->
+
+<section id="pedidos" class="page">
+<h2 class="page-title">Pedidos anticipados</h2>
+<p class="subtitulo">Organiza los pedidos de tus clientes.</p>
+
+<div class="card">
+<h3>Nuevo pedido</h3>
+<div class="form-grid">
+<div class="field">
+<label>Cliente</label>
+<input id="clientePedido" placeholder="Nombre">
+</div>
+<div class="field">
+<label>Producto</label>
+<select id="productoPedido"></select>
+</div>
+<div class="field">
+<label>Cantidad</label>
+<input id="cantidadPedido" type="number" min="1" step="1" value="1">
+</div>
+<div class="field">
+<label>Fecha de entrega</label>
+<input id="fechaPedido" type="date">
+</div>
+</div>
+
+<div class="field">
+<label>Notas</label>
+<textarea id="notasPedido" rows="2" placeholder="Detalles del pedido"></textarea>
+</div>
+<button class="primary" onclick="guardarPedido()">Registrar pedido</button>
+</div>
+
+<div class="card">
+<h3>Pedidos registrados</h3>
+<div id="listaPedidos"></div>
+</div>
+</section>
+
+<!-- INVENTARIO -->
+
+<section id="inventario" class="page">
+<h2 class="page-title">Inventario</h2>
+<p class="subtitulo">Consulta las existencias de tus productos.</p>
+<div class="card">
+<h3>Control de existencias</h3>
+<div id="tablaInventario"></div>
+</div>
+</section>
+
+<!-- HISTORIAL -->
+
+<section id="historial" class="page">
+<h2 class="page-title">Historial de ventas</h2>
+<div class="card">
+<input id="buscarVenta" placeholder="Buscar por cliente o producto..."
+oninput="renderHistorial()">
+<div id="tablaHistorial" style="margin-top:12px"></div>
+</div>
+</section>
+
+<!-- REPORTES -->
+
+<section id="reportes" class="page">
+<h2 class="page-title">Reportes</h2>
+
+<div class="card">
+<h3>Periodo del reporte</h3>
+<select id="periodoReporte" onchange="renderReportes()">
+<option value="hoy">Hoy</option>
+<option value="7">Últimos 7 días</option>
+<option value="mes">Este mes</option>
+<option value="todo">Todo el historial</option>
+</select>
+</div>
+
+<div class="grid">
+<div class="stat">
+<span>Ingresos</span>
+<strong id="reporteIngresos">$0</strong>
+</div>
+<div class="stat">
+<span>Ventas realizadas</span>
+<strong id="reporteCantidad">0</strong>
+</div>
+<div class="stat">
+<span>Productos vendidos</span>
+<strong id="reporteUnidades">0</strong>
+</div>
+</div>
+
+<div class="card" style="margin-top:15px">
+<h3>Resumen de productos</h3>
+<div id="reporteProductos"></div>
+</div>
+</section>
+
+<!-- RESPALDO -->
+
+<section id="respaldo" class="page">
+<h2 class="page-title">Respaldo de datos</h2>
+
+<div class="card">
+<h3>Guardar respaldo</h3>
+<p class="small">
+Descarga una copia de los productos, ventas y pedidos registrados
+en este dispositivo.
+</p>
+<button class="primary" onclick="exportarRespaldo()">Descargar respaldo</button>
+</div>
+
+<div class="card">
+<h3>Restaurar respaldo</h3>
+<p class="small">
+Selecciona un respaldo JSON de TAMALIX para recuperar la información.
+La restauración sustituirá los registros actuales.
+</p>
+<input type="file" id="archivoRespaldo" accept=".json,application/json">
+<button class="secondary" style="margin-top:12px"
+onclick="importarRespaldo()">Restaurar información</button>
+</div>
+
+<div class="card">
+<h3>Almacenamiento</h3>
+<p class="small">
+Los datos se guardan en el almacenamiento local del navegador.
+Cada teléfono mantiene sus propios registros.
+</p>
+<button class="danger" onclick="limpiarDatos()">Borrar todos los datos</button>
+</div>
+</section>
+
+</main>
+
+<footer>TAMALIX © 2026 | Sistema de ventas</footer>
+</div>
+
+<!-- MODAL -->
+
+<div id="modal" class="modal hidden">
+<div class="modal-content">
+<div id="modalContenido"></div>
+<button class="gray" style="width:100%;margin-top:15px"
+onclick="cerrarModal()">Cerrar</button>
+</div>
+</div>
+
+<script>
+
+// ========================================
+// CONFIGURACION DE ACCESO
+// ========================================
+
+const USUARIO = "admin";
+const CLAVE = "Tamalix2026";
+
+const KEYS = {
+productos:"tamalix_productos",
+ventas:"tamalix_ventas",
+pedidos:"tamalix_pedidos"
+};
+
+const $ = id => document.getElementById(id);
+
+function leer(key,defecto){
+try{
+const dato=localStorage.getItem(key);
+return dato?JSON.parse(dato):defecto;
+}catch(e){
+return defecto;
+}
+}
+
+let productos=leer(KEYS.productos,null);
+let ventas=leer(KEYS.ventas,[]);
+let pedidos=leer(KEYS.pedidos,[]);
+let carrito=[];
+
+if(!Array.isArray(ventas)) ventas=[];
+if(!Array.isArray(pedidos)) pedidos=[];
+
+if(!Array.isArray(productos)){
+productos=[
+{id:1,nombre:"Tamal de verde",categoria:"Tamal",precio:15,mayoreo:13,stock:30,sabor:"Salsa verde"},
+{id:2,nombre:"Tamal de mole",categoria:"Tamal",precio:15,mayoreo:13,stock:30,sabor:"Mole"},
+{id:3,nombre:"Tamal de rajas",categoria:"Tamal",precio:15,mayoreo:13,stock:25,sabor:"Rajas"},
+{id:4,nombre:"Tamal dulce",categoria:"Tamal",precio:15,mayoreo:13,stock:20,sabor:"Dulce"},
+{id:5,nombre:"Tamal de pollo",categoria:"Tamal",precio:18,mayoreo:16,stock:20,sabor:"Pollo"}
+];
+guardarTodo();
+}
+
+function guardarTodo(){
+localStorage.setItem(KEYS.productos,JSON.stringify(productos));
+localStorage.setItem(KEYS.ventas,JSON.stringify(ventas));
+localStorage.setItem(KEYS.pedidos,JSON.stringify(pedidos));
+}
+
+function dinero(n){
+return "$"+Number(n||0).toFixed(2);
+}
+
+function seguro(valor){
+return String(valor??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function fechaHoy(){
+const d=new Date();
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function idNuevo(){
+return Date.now().toString()+Math.random().toString(16).slice(2);
+}
+
+// ========================================
+// INICIO DE SESION
+// ========================================
+
+function login(e){
+e.preventDefault();
+
+const usuarioIngresado=$("usuario").value.trim().toLowerCase();
+const passwordIngresada=$("password").value;
+
+if(usuarioIngresado===USUARIO && passwordIngresada===CLAVE){
+$("loginError").textContent="";
+sessionStorage.setItem("tamalix_sesion","activa");
+mostrarApp();
+}else{
+$("loginError").textContent="Usuario o contraseña incorrectos.";
+$("password").value="";
+}
+}
+
+function mostrarApp(){
+$("login").classList.add("hidden");
+$("app").classList.remove("hidden");
+renderAll();
+}
+
+function salir(){
+if(confirm("¿Deseas salir de TAMALIX?")){
+sessionStorage.removeItem("tamalix_sesion");
+carrito=[];
+$("app").classList.add("hidden");
+$("login").classList.remove("hidden");
+$("usuario").value="";
+$("password").value="";
+}
+}
+
+function recuperar(){
+abrirModal(`
+<h3>Recuperar acceso</h3>
+<p>Contacta al administrador del sistema para recuperar tus credenciales.</p>
+<p class="small">La recuperación automática por correo no está disponible en esta versión local.</p>
+`);
+}
+
+// ========================================
+// NAVEGACION
+// ========================================
+
+function ir(id,boton){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+
+document.querySelectorAll("#menu button").forEach(b=>b.classList.remove("active"));
+if(boton) boton.classList.add("active");
+
+renderAll();
+}
+
+function irPorId(id){
+const botones=[...document.querySelectorAll("#menu button")];
+const nombres=["inicio","productos","ventas","pedidos","inventario","historial","reportes","respaldo"];
+ir(id,botones[nombres.indexOf(id)]);
+}
+
+// ========================================
+// PRODUCTOS
+// ========================================
+
+function guardarProducto(){
+const id=$("productoId").value;
+const nombre=$("nombreProducto").value.trim();
+const categoria=$("categoriaProducto").value;
+const precio=Number($("precioProducto").value);
+const mayoreo=Number($("mayoreoProducto").value);
+const stock=Number($("stockProducto").value);
+const sabor=$("saborProducto").value.trim();
+
+if(!nombre||!Number.isFinite(precio)||precio<=0||
+!Number.isFinite(mayoreo)||mayoreo<=0||
+!Number.isInteger(stock)||stock<0){
+alert("Completa correctamente todos los campos.");
+return;
+}
+
+if(id){
+const p=productos.find(x=>String(x.id)===id);
+if(p) Object.assign(p,{nombre,categoria,precio,mayoreo,stock,sabor});
+}else{
+productos.push({id:idNuevo(),nombre,categoria,precio,mayoreo,stock,sabor});
+}
+
+guardarTodo();
+limpiarProducto();
+renderAll();
+alert("Producto guardado correctamente.");
+}
+
+function limpiarProducto(){
+$("productoId").value="";
+$("nombreProducto").value="";
+$("precioProducto").value="";
+$("mayoreoProducto").value="";
+$("stockProducto").value="";
+$("saborProducto").value="";
+$("tituloFormulario").textContent="Registrar producto";
+}
+
+function editarProducto(id){
+const p=productos.find(x=>String(x.id)===String(id));
+if(!p)return;
+
+$("productoId").value=p.id;
+$("nombreProducto").value=p.nombre;
+$("categoriaProducto").value=p.categoria;
+$("precioProducto").value=p.precio;
+$("mayoreoProducto").value=p.mayoreo;
+$("stockProducto").value=p.stock;
+$("saborProducto").value=p.sabor||"";
+$("tituloFormulario").textContent="Editar producto";
+
+irPorId("productos");
+window.scrollTo(0,0);
+}
+
+function eliminarProducto(id){
+if(carrito.some(x=>String(x.id)===String(id))){
+alert("Retira primero este producto del carrito.");
+return;
+}
+if(!confirm("¿Eliminar este producto del catálogo?"))return;
+
+productos=productos.filter(p=>String(p.id)!==String(id));
+guardarTodo();
+renderAll();
+}
+
+function renderProductos(){
+const buscar=$("buscarProducto").value.toLowerCase();
+const lista=productos.filter(p=>
+(p.nombre+" "+p.categoria+" "+(p.sabor||"")).toLowerCase().includes(buscar)
+);
+
+$("listaProductos").innerHTML=lista.length?lista.map(p=>`
+<div class="producto">
+<strong>${seguro(p.nombre)}</strong>
+<p class="small">${seguro(p.categoria)} · ${seguro(p.sabor||"Sin descripción")}</p>
+<p>Menudeo: ${dinero(p.precio)} · Mayoreo: ${dinero(p.mayoreo)}</p>
+<p>Existencias: <b>${p.stock}</b></p>
+<div class="actions">
+<button class="secondary" onclick="editarProducto('${seguro(p.id)}')">Editar</button>
+<button class="danger" onclick="eliminarProducto('${seguro(p.id)}')">Eliminar</button>
+</div>
+
+</div>
+`).join(""):'<div class="empty">No hay productos registrados.</div>';
+}
+
+// ========================================
+// VENTAS
+// ========================================
+
+function actualizarSelects(){
+const opciones=productos.map(p=>
+`<option value="${seguro(p.id)}">${seguro(p.nombre)} (Stock: ${p.stock})</option>`
+).join("");
+
+$("productoVenta").innerHTML=opciones||'<option value="">Sin productos</option>';
+$("productoPedido").innerHTML=opciones||'<option value="">Sin productos</option>';
+}
+
+function agregarCarrito(){
+const id=$("productoVenta").value;
+const p=productos.find(x=>String(x.id)===String(id));
+const cantidad=Number($("cantidadVenta").value);
+
+if(!p||!Number.isInteger(cantidad)||cantidad<=0){
+alert("Selecciona un producto y una cantidad válida.");
+return;
+}
+
+const existente=carrito.find(x=>String(x.id)===String(id));
+const cantidadTotal=cantidad+(existente?.cantidad||0);
+
+if(cantidadTotal>p.stock){
+alert("No hay existencias suficientes.");
+return;
+}
+
+const precio=$("tipoVenta").value==="mayoreo"?p.mayoreo:p.precio;
+
+if(existente){
+existente.cantidad+=cantidad;
+existente.precio=precio;
+}else{
+carrito.push({id:p.id,nombre:p.nombre,cantidad,precio});
+}
+
+$("cantidadVenta").value=1;
+renderCarrito();
+}
+
+function renderCarrito(){
+$("carrito").innerHTML=carrito.map((x,i)=>`
+<div class="producto">
+<strong>${seguro(x.nombre)}</strong>
+<p>${x.cantidad} × ${dinero(x.precio)} = ${dinero(x.cantidad*x.precio)}</p>
+<button class="danger" onclick="quitarCarrito(${i})">Quitar</button>
+</div>
+`).join("")||'<div class="empty">Carrito vacío.</div>';
+
+const subtotal=carrito.reduce((s,x)=>s+x.cantidad*x.precio,0);
+let descuento=Number($("descuentoVenta").value)||0;
+
+if(descuento<0||descuento>subtotal)descuento=0;
+
+$("totalVenta").textContent=dinero(subtotal-descuento);
+}
+
+function quitarCarrito(i){
+carrito.splice(i,1);
+renderCarrito();
+}
+
+function vaciarCarrito(){
+if(!carrito.length)return;
+
+if(confirm("¿Cancelar la venta actual?")){
+carrito=[];
+$("descuentoVenta").value=0;
+$("clienteVenta").value="";
+renderCarrito();
+}
+}
+
+function finalizarVenta(){
+if(!carrito.length){
+alert("Agrega productos al carrito.");
+return;
+}
+
+const subtotal=carrito.reduce((s,x)=>s+x.cantidad*x.precio,0);
+const descuento=Number($("descuentoVenta").value)||0;
+
+if(!Number.isFinite(descuento)||descuento<0||descuento>subtotal){
+alert("El descuento no es válido.");
+return;
+}
+
+for(const x of carrito){
+const p=productos.find(p=>String(p.id)===String(x.id));
+
+if(!p||p.stock<x.cantidad){
+alert("El inventario cambió. Revisa el carrito.");
+return;
+}
+}
+
+const total=subtotal-descuento;
+
+if(!confirm("¿Confirmar cobro por "+dinero(total)+"?"))return;
+
+carrito.forEach(x=>{
+const p=productos.find(p=>String(p.id)===String(x.id));
+p.stock-=x.cantidad;
+});
+
+ventas.unshift({
+id:idNuevo(),
+fecha:new Date().toISOString(),
+cliente:$("clienteVenta").value.trim()||"Público general",
+tipo:$("tipoVenta").value,
+pago:$("pagoVenta").value,
+productos:carrito.map(x=>({...x})),
+subtotal,
+descuento,
+total
+});
+
+carrito=[];
+$("descuentoVenta").value=0;
+$("clienteVenta").value="";
+
+guardarTodo();
+renderAll();
+
+alert("¡Venta registrada correctamente!\nTotal: "+dinero(total));
+}
+
+// ========================================
+// PEDIDOS
+// ========================================
+
+function guardarPedido(){
+const cliente=$("clientePedido").value.trim();
+const id=$("productoPedido").value;
+const p=productos.find(x=>String(x.id)===String(id));
+const cantidad=Number($("cantidadPedido").value);
+const fecha=$("fechaPedido").value;
+
+if(!cliente||!p||!Number.isInteger(cantidad)||cantidad<=0||!fecha){
+alert("Completa los datos del pedido.");
+return;
+}
+
+pedidos.unshift({
+id:idNuevo(),
+cliente,
+producto:p.nombre,
+productoId:p.id,
+cantidad,
+fecha,
+notas:$("notasPedido").value.trim(),
+estado:"Pendiente"
+});
+
+$("clientePedido").value="";
+$("cantidadPedido").value=1;
+$("fechaPedido").value="";
+$("notasPedido").value="";
+
+guardarTodo();
+renderAll();
+alert("Pedido registrado.");
+}
+
+function cambiarPedido(id){
+const p=pedidos.find(x=>String(x.id)===String(id));
+
+if(!p||p.estado!=="Pendiente")return;
+
+const producto=productos.find(x=>String(x.id)===String(p.productoId));
+
+if(!producto||producto.stock<p.cantidad){
+alert("No hay existencias suficientes para entregar este pedido.");
+return;
+}
+
+if(!confirm("¿Marcar este pedido como entregado y descontar el inventario?"))return;
+
+producto.stock-=p.cantidad;
+p.estado="Entregado";
+p.entregado=new Date().toISOString();
+
+guardarTodo();
+renderAll();
+}
+
+function eliminarPedido(id){
+if(!confirm("¿Eliminar este pedido?"))return;
+
+pedidos=pedidos.filter(p=>String(p.id)!==String(id));
+guardarTodo();
+renderAll();
+}
+
+function renderPedidos(){
+$("listaPedidos").innerHTML=pedidos.length?pedidos.map(p=>`
+<div class="producto">
+<strong>${seguro(p.cliente)}</strong>
+<p>${seguro(p.producto)} · Cantidad: ${p.cantidad}</p>
+<p>Entrega: ${seguro(p.fecha)}</p>
+<p class="small">${seguro(p.notas||"Sin notas")}</p>
+<span class="badge ${p.estado==="Entregado"?"ok":"pending"}">${seguro(p.estado)}</span>
+<div class="actions">
+${p.estado==="Pendiente"?`<button class="success" onclick="cambiarPedido('${seguro(p.id)}')">Marcar entregado</button>`:""}
+<button class="danger" onclick="eliminarPedido('${seguro(p.id)}')">Eliminar</button>
+</div>
+</div>
+`).join(""):'<div class="empty">No hay pedidos registrados.</div>';
+}
+
+// ========================================
+// INVENTARIO
+// ========================================
+
+function renderInventario(){
+$("tablaInventario").innerHTML=productos.length?`
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Producto</th><th>Existencias</th><th>Estado</th></tr>
+</thead>
+<tbody>
+${productos.map(p=>`
+<tr>
+<td>${seguro(p.nombre)}</td>
+<td>${p.stock}</td>
+<td>${p.stock===0?"Agotado":p.stock<=5?"Pocas unidades":"Disponible"}</td>
+</tr>
+`).join("")}
+</tbody>
+</table>
+</div>
+`:'<div class="empty">No hay productos.</div>';
+}
+
+// ========================================
+// HISTORIAL
+// ========================================
+
+function renderHistorial(){
+const q=$("buscarVenta").value.toLowerCase();
+
+const lista=ventas.filter(v=>
+(v.cliente+" "+v.productos.map(p=>p.nombre).join(" ")).toLowerCase().includes(q)
+);
+
+$("tablaHistorial").innerHTML=lista.length?`
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Fecha</th><th>Cliente</th><th>Total</th><th>Detalle</th></tr>
+</thead>
+<tbody>
+${lista.map(v=>`
+<tr>
+<td>${new Date(v.fecha).toLocaleString("es-MX")}</td>
+<td>${seguro(v.cliente)}</td>
+<td><b>${dinero(v.total)}</b></td>
+<td><button class="secondary" onclick="verVenta('${seguro(v.id)}')">Ver</button></td>
+</tr>
+`).join("")}
+</tbody>
+</table>
+</div>
+`:'<div class="empty">No se encontraron ventas.</div>';
+}
+
+function verVenta(id){
+const v=ventas.find(x=>String(x.id)===String(id));
+
+if(!v)return;
+
+abrirModal(`
+<h3>Detalle de venta</h3>
+<p><b>Cliente:</b> ${seguro(v.cliente)}</p>
+<p><b>Fecha:</b> ${new Date(v.fecha).toLocaleString("es-MX")}</p>
+<p><b>Tipo:</b> ${seguro(v.tipo)}</p>
+<p><b>Pago:</b> ${seguro(v.pago)}</p>
+<hr>
+${v.productos.map(p=>`
+<p>${seguro(p.nombre)} × ${p.cantidad} = ${dinero(p.cantidad*p.precio)}</p>
+`).join("")}
+<hr>
+<p>Subtotal: ${dinero(v.subtotal)}</p>
+<p>Descuento: ${dinero(v.descuento)}</p>
+<h3>Total: ${dinero(v.total)}</h3>
+`);
+}
+
+// ========================================
+// REPORTES
+// ========================================
+
+function renderReportes(){
+const periodo=$("periodoReporte").value;
+const ahora=new Date();
+
+const lista=ventas.filter(v=>{
+const d=new Date(v.fecha);
+
+if(periodo==="hoy")return d.toDateString()===ahora.toDateString();
+
+if(periodo==="7"){
+const limite=new Date(ahora);
+limite.setDate(ahora.getDate()-6);
+limite.setHours(0,0,0,0);
+return d>=limite&&d<=ahora;
+}
+
+if(periodo==="mes"){
+return d.getMonth()===ahora.getMonth()&&d.getFullYear()===ahora.getFullYear();
+}
+
+return true;
+});
+
+const ingresos=lista.reduce((s,v)=>s+Number(v.total),0);
+
+const unidades=lista.reduce((s,v)=>
+s+v.productos.reduce((a,p)=>a+Number(p.cantidad),0),0);
+
+$("reporteIngresos").textContent=dinero(ingresos);
+$("reporteCantidad").textContent=lista.length;
+$("reporteUnidades").textContent=unidades;
+
+const resumen={};
+
+lista.forEach(v=>v.productos.forEach(p=>{
+resumen[p.nombre]=(resumen[p.nombre]||0)+p.cantidad;
+}));
+
+$("reporteProductos").innerHTML=Object.keys(resumen).length?
+Object.entries(resumen).map(([nombre,cantidad])=>`
+<div class="producto">
+<b>${seguro(nombre)}</b>
+<p>${cantidad} unidades vendidas</p>
+</div>
+`).join(""):'<div class="empty">Sin ventas en este periodo.</div>';
+}
+
+// ========================================
+// PANEL PRINCIPAL
+// ========================================
+
+function renderInicio(){
+const hoy=fechaHoy();
+
+const delDia=ventas.filter(v=>v.fecha.slice(0,10)===hoy);
+const ingresos=delDia.reduce((s,v)=>s+Number(v.total),0);
+
+$("statVentas").textContent=dinero(ingresos);
+$("statProductos").textContent=productos.length;
+$("statPedidos").textContent=pedidos.filter(p=>p.estado==="Pendiente").length;
+$("statStock").textContent=productos.reduce((s,p)=>s+Number(p.stock),0);
+
+$("ultimasVentas").innerHTML=ventas.length?
+ventas.slice(0,5).map(v=>`
+<div class="producto">
+<b>${seguro(v.cliente)}</b>
+<p>${new Date(v.fecha).toLocaleString("es-MX")}</p>
+<b>${dinero(v.total)}</b>
+</div>
+`).join(""):'<div class="empty">Todavía no hay ventas.</div>';
+}
+
+// ========================================
+// RESPALDO
+// ========================================
+
+
+function exportarRespaldo(){
+  const datos = {
+    sistema: "TAMALIX",
+    version: 1,
+    fecha: new Date().toISOString(),
+    productos,
+    ventas,
+    pedidos
+  };
+
+  const contenido = JSON.stringify(datos, null, 2);
+
+  const archivo = new Blob(
+    [contenido],
+    { type: "application/json;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(archivo);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "TAMALIX_respaldo_" + fechaHoy() + ".json";
+  a.style.display = "none";
+
+  document.body.appendChild(a);
+  a.click();
+
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 2000);
+}
+
+
+function importarRespaldo(){
+const archivo=$("archivoRespaldo").files[0];
+
+if(!archivo){
+alert("Selecciona primero un archivo de respaldo.");
+return;
+}
+
+const lector=new FileReader();
+
+lector.onload=()=>{
+try{
+const d=JSON.parse(lector.result);
+
+if(d.sistema!=="TAMALIX"||
+!Array.isArray(d.productos)||
+!Array.isArray(d.ventas)||
+!Array.isArray(d.pedidos)){
+throw new Error("Archivo incompatible");
+}
+
+if(!confirm("Esto reemplazará los productos, ventas y pedidos actuales. ¿Continuar?"))return;
+
+productos=d.productos;
+ventas=d.ventas;
+pedidos=d.pedidos;
+
+guardarTodo();
+carrito=[];
+renderAll();
+
+alert("Respaldo restaurado correctamente.");
+
+}catch(e){
+alert("El archivo no es un respaldo válido de TAMALIX.");
+}
+};
+
+lector.readAsText(archivo);
+}
+
+function limpiarDatos(){
+const clave=prompt("Para confirmar, escribe la contraseña del sistema:");
+
+if(clave!==CLAVE){
+alert("Contraseña incorrecta.");
+return;
+}
+
+if(!confirm("Se eliminarán todos los productos, ventas y pedidos. ¿Estás seguro?"))return;
+
+productos=[];
+ventas=[];
+pedidos=[];
+carrito=[];
+
+guardarTodo();
+renderAll();
+
+alert("Los datos han sido eliminados.");
+}
+
+// ========================================
+// MODALES
+// ========================================
+
+function abrirModal(html){
+$("modalContenido").innerHTML=html;
+$("modal").classList.remove("hidden");
+}
+
+function cerrarModal(){
+$("modal").classList.add("hidden");
+}
+
+// ========================================
+// ACTUALIZACION GENERAL
+// ========================================
+
+function renderAll(){
+guardarTodo();
+actualizarSelects();
+renderProductos();
+renderCarrito();
+renderPedidos();
+renderInventario();
+renderHistorial();
+renderReportes();
+renderInicio();
+}
+
+$("tipoVenta").addEventListener("change",()=>{
+if(!carrito.length)return;
+
+carrito=carrito.map(x=>{
+const p=productos.find(p=>String(p.id)===String(x.id));
+
+return{
+...x,
+precio:$("tipoVenta").value==="mayoreo"?p.mayoreo:p.precio
+};
+});
+
+renderCarrito();
+});
+
+// ========================================
+// INICIAR SISTEMA
+// ========================================
+
+$("fechaPedido").min=fechaHoy();
+
+if(sessionStorage.getItem("tamalix_sesion")==="activa"){
+mostrarApp();
+}
+
+</script>
+</body>
+</html>
